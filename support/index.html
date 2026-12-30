@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support | Abundance Scan</title>
+  <meta name="description" content="Tips for better 3D scans with Abundance Scan, fixes for common problems, and where to ask for help.">
+  <link rel="canonical" href="https://abundancescan.maslowcnc.com/support/">
+  <meta name="theme-color" content="#232832">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abundance Scan">
+  <meta property="og:title" content="Support | Abundance Scan">
+  <meta property="og:description" content="Tips for better 3D scans with Abundance Scan, fixes for common problems, and where to ask for help.">
+  <meta property="og:url" content="https://abundancescan.maslowcnc.com/support/">
+  <meta property="og:image" content="https://abundancescan.maslowcnc.com/assets/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An attic wall, half as it looks and half as a 3D scan with a bookshelf designed to fit it">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="dark">
+    <div class="wrap site-header__row">
+      <a class="brand" href="../"><img src="../assets/icon-96.png" width="96" height="96" alt="">Abundance Scan</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="wide" href="../#how">How it works</a>
+        <a class="wide" href="../#devices">Devices</a>
+        <a href="../support/" aria-current="page">Support</a>
+        <a class="wide" href="https://abundance.maslowcnc.com/">Open Abundance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap text-page">
+      <article class="prose">
+        <h1>Support</h1>
+        <p>Tips for better scans, fixes for common problems, and where to ask when you’re stuck.</p>
+
+        <h2 id="getting-a-good-scan">Getting a good scan</h2>
+        <ul>
+          <li>Move slowly and go around your subject. If you only turn on the spot, the sensor sees one side of it.</li>
+          <li>Light the scene well. The app follows details in the room to work out where your device is, and loses its place in the dark or when all it sees is one blank surface.</li>
+          <li>Go back over the gaps. What you’ve captured is drawn over the camera picture, so anything still uncovered is missing.</li>
+          <li>Stop and start as you like. Recording again adds to the same scan until you reset it.</li>
+          <li>Shiny, clear and very dark surfaces scan poorly. Matte tape or a dusting of chalk helps.</li>
+        </ul>
+
+        <h3>Rear LiDAR</h3>
+        <ul>
+          <li>Stay within about 5 meters (16 feet) of what you’re scanning.</li>
+          <li>For a wall, walk along it instead of standing in one place. Keep the floor, a corner or some furniture in view, because a bare wall gives the app little to follow. The floor and corners also help you line up the scan later.</li>
+          <li>Expect the overall shape rather than fine detail. For something small, use the front camera.</li>
+        </ul>
+
+        <h3>Front TrueDepth</h3>
+        <ul>
+          <li>Turn the phone around so its screen faces the object, and hold it 20–50 cm (8–20 inches) away.</li>
+          <li>Keep the rear camera uncovered and facing a well-lit, detailed scene. It follows how your device moves while the front camera measures the object.</li>
+        </ul>
+
+        <h2 id="cleaning-up-and-exporting">Cleaning up and exporting</h2>
+        <ul>
+          <li>Tap Preview, then Clean Up. Tap the object you scanned to center the sphere on it, then drag Crop until the background is gone. Turn on “Remove loose pieces” to drop stray bits.</li>
+          <li>Use Rotate and Move to line the scan up with the axes. It makes the scan easier to work with in CAD.</li>
+          <li>Tap Export, then save the file or send it to another app or device. The app doesn’t keep a library of scans, so export yours before you reset it or close the app.</li>
+        </ul>
+
+        <h2 id="using-a-scan-in-abundance">Using a scan in Abundance</h2>
+        <p>You can look at projects in <a href="https://abundance.maslowcnc.com/">Abundance</a> without signing in. To make your own you need a free GitHub account, where your projects are kept.</p>
+        <ol>
+          <li>Open a project, right-click the canvas, and choose Import/Export, then Import.</li>
+          <li>Press Load File and pick the GLB file. The scan appears at life size. Leave File Units on Meters.</li>
+          <li>Connect the Import atom to Rotate, then to Move. Turn the scan until it’s square to the grid, and put the floor at zero.</li>
+          <li>Model your part beside it. To see both, connect the part and the scan to an Assembly atom and turn off Make Disjoint.</li>
+        </ol>
+        <ul>
+          <li>To see the scan around the part you’re working on, select the part and turn on Output context below the 3D view.</li>
+          <li>The scan is a reference to model against. It isn’t an editable shape, so you can’t cut it or join it to other parts.</li>
+          <li>Before you make something that has to fit, measure the real thing in one or two places and compare. A phone’s depth sensors are good for shape and clearance, not for tight tolerances.</li>
+          <li>New projects are public, so anyone can see a scan you import. If yours shows your home, crop it to what you need, or make the project’s repository private on GitHub first.</li>
+        </ul>
+        <p>No scan yet? Try it with <a href="../assets/sample-wall-scan.glb" download>the attic wall from our home page</a> (GLB,&nbsp;0.6&nbsp;MB).</p>
+
+        <h2 id="common-problems">Common problems</h2>
+        <h3>“Camera Access Needed”</h3>
+        <p>Tap Open Settings and turn on Camera. The app can’t scan without it.</p>
+        <h3>“Depth Sensor Required”</h3>
+        <p>Your device has neither a LiDAR scanner nor a Face ID camera the app can use. See <a href="../#devices">which devices work</a>.</p>
+        <h3>“Finding the device’s position…” doesn’t go away</h3>
+        <p>Point the rear camera at something with more detail, add some light, and move the device a little.</p>
+        <h3>“No depth is arriving from the TrueDepth camera”</h3>
+        <p>Check that nothing covers the front camera. If the message stays, close the app and open it again.</p>
+        <h3>The scan is doubled or smeared</h3>
+        <p>The app lost track of where your device was. Reset, then scan again more slowly and with more light.</p>
+        <h3>The file is very large</h3>
+        <p>Clean up the scan before you export it. The background is often most of the file.</p>
+
+        <h2 id="ask-us">Ask us</h2>
+        <p>Post in the <a href="https://forums.maslowcnc.com/c/software-issues/abundance/41">Abundance section of the Maslow forum</a>, or <a href="https://www.maslowcnc.com/contact-us">send us a message</a>. It helps to say which device you have, which sensor you used, and what the app said.</p>
+      </article>
+      <nav class="contents" aria-labelledby="on-this-page">
+          <p id="on-this-page">On this page</p>
+          <ul>
+            <li><a href="#getting-a-good-scan">Getting a good scan</a></li>
+            <li><a href="#cleaning-up-and-exporting">Cleaning up and exporting</a></li>
+            <li><a href="#using-a-scan-in-abundance">Using a scan in Abundance</a></li>
+            <li><a href="#common-problems">Common problems</a></li>
+            <li><a href="#ask-us">Ask us</a></li>
+          </ul>
+        </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div>
+          <strong>Abundance Scan</strong>
+          <p>3D scanning for iPhone and iPad, made by the Maslow CNC team.</p>
+        </div>
+        <nav aria-labelledby="footer-app">
+          <h2 id="footer-app">The app</h2>
+          <ul>
+            <li><a href="../#how">How it works</a></li>
+            <li><a href="../support/">Support</a></li>
+            <li><a href="../privacy/">Privacy policy</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-abundance">
+          <h2 id="footer-abundance">Abundance</h2>
+          <ul>
+            <li><a href="https://abundance.maslowcnc.com/">Open Abundance</a></li>
+            <li><a href="https://forums.maslowcnc.com/c/software-issues/abundance/41">Community forum</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-maslow">
+          <h2 id="footer-maslow">Maslow CNC</h2>
+          <ul>
+            <li><a href="https://www.maslowcnc.com/">maslowcnc.com</a></li>
+            <li><a href="https://www.maslowcnc.com/contact-us">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__legal">
+        <p class="note">© 2026 Maslow CNC. Abundance® is free, open source software.</p>
+        <p class="note">Apple, Face ID, iPad, iPad Pro, iPhone and TrueDepth are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
